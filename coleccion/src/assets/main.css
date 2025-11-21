@@ -1,0 +1,153 @@
+@import './base.css';
+
+#app {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-weight: normal;
+}
+
+a,
+.green {
+  text-decoration: none;
+  color: hsla(160, 100%, 37%, 1);
+  transition: 0.4s;
+  padding: 3px;
+}
+
+/* Estilos comunes de la cuadrícula de Pokémon */
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1.5rem;
+  padding: 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .pokemon-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .pokemon-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Estilos comunes de las tarjetas de Pokémon */
+.pokemon-card {
+  padding: 1rem;
+  transition: all 0.3s ease;
+  position: relative;
+  border-radius: 12px;
+  background: transparent;
+  border: 2px solid transparent;
+}
+
+.pokemon-card:hover {
+  transform: scale(1.08);
+  background: rgba(66, 185, 131, 0.3);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  border: 2px solid rgba(66, 185, 131, 0.3);
+}
+
+.pokemon-card:hover .pokemon-link img {
+  transform: scale(1.15);
+}
+
+/* Estilos comunes del botón de favoritos */
+.favorite-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: transparent;
+  border: none;
+  width: 35px;
+  height: 35px;
+  font-size: 1.6rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #ccc;
+  text-shadow: none;
+  z-index: 10;
+  padding: 0;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.2);
+  -webkit-text-stroke: 1.5px #ffd700;
+}
+
+.favorite-btn.active {
+  color: #ffd700;
+  -webkit-text-stroke: 1.5px #ffd700;
+}
+
+/* Estilos comunes de los enlaces de Pokémon */
+.pokemon-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pokemon-link img {
+  width: 100%;
+  max-width: 120px;
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.pokemon-link h3 {
+  margin: 0;
+  text-transform: capitalize;
+  font-size: 1rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Estilos comunes de paginación */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+  margin-top: 1rem;
+}
+
+.pagination button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  background: #42b983;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: #359268;
+  transform: scale(1.05);
+}
+
+.pagination button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.page-info {
+  font-size: 1.1rem;
+  font-weight: 500;
+  min-width: 150px;
+  text-align: center;
+}
